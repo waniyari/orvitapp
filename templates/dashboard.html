@@ -13,7 +13,7 @@
     --red:#ff647c;--text:#eaf3ff;--dim:#9db0c5;--muted:#70859d;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(49,169,239,.16),transparent 36%),radial-gradient(ellipse at 90% 18%,rgba(56,217,197,.10),transparent 32%),var(--bg);color:var(--text);overflow-x:hidden}
+html,body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(49,169,239,.16),transparent 36%),radial-gradient(ellipse at 90% 18%,rgba(56,217,197,.10),transparent 32%),var(--bg);color:var(--text)}body{overflow-x:hidden}
 body{padding-bottom:90px}
 
 /* Topbar */
@@ -672,7 +672,7 @@ button.dtl-btn.accent{background:rgba(226,192,109,.12)!important;border-color:rg
 }
 @media(max-width:768px){
   html,body{background-attachment:scroll!important;background-size:auto!important;animation:none!important;overscroll-behavior-y:contain}
-  body{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+  body{touch-action:manipulation;-webkit-overflow-scrolling:touch}
   button,input[type="button"],input[type="submit"],.topbar,.nav,.card:not(.guild-card),.guild-card,.clan-hero,.clan-map-wrap,.glory-chart-card,.squad-toolbar,.buy-banner,.modal,.notice-modal,.launch-modal-box,.gc-bot-tile,.jxe-pop-card,.jxe-pop-bg,.modal-bg,.notice-modal-bg,.premium-load,.avatar-menu,.toast{
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
