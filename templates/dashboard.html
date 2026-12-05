@@ -687,6 +687,25 @@ button.dtl-btn.accent{background:rgba(226,192,109,.12)!important;border-color:rg
   .guild-card,.card,.clan-hero,.clan-map-wrap,.glory-chart-card{contain:layout style}
   *{transition-duration:.1s!important}
 }
+/* ===== SCROLL FIX — paste before </style> ===== */
+html{
+  height:auto!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:auto!important;touch-action:auto!important;
+}
+body{
+  height:auto!important;max-height:none!important;min-height:100vh!important;
+  overflow:visible!important;overscroll-behavior:auto!important;
+  touch-action:auto!important;-webkit-overflow-scrolling:auto!important;
+}
+.shell{height:auto!important;max-height:none!important;overflow:visible!important}
+@media(max-width:768px){
+  html,body{
+    overflow-y:auto!important;overscroll-behavior:auto!important;
+    touch-action:auto!important;-webkit-overflow-scrolling:auto!important;
+  }
+}
+/* ===== END SCROLL FIX ===== */
 </style>
 </head>
 <body>
