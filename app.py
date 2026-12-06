@@ -2743,7 +2743,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 4,
+        "credits": 0,
         "guilds": [],
         "created": time.time(),
     }
