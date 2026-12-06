@@ -38,6 +38,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#000;border:0;box-shadow:0 8px 24px rgba(255,184,77,.25)}
 .btn-violet{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;border:0;box-shadow:0 8px 24px rgba(168,85,247,.3)}
 
+/* Stats strip */
 .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
 .stat-box{background:linear-gradient(180deg,#131313,#0d0d0d);border:1px solid var(--line);border-radius:12px;padding:14px}
 .stat-box .lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:6px}
@@ -89,12 +90,14 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 
 @media(max-width:700px){.grid{grid-template-columns:1fr}.stat-strip{grid-template-columns:1fr 1fr}}
+/* Unified smoky black / olive / bone admin interface */
 :root{--bg:#11120d;--card:#24241e;--line:rgba(216,207,188,.17);--line2:rgba(216,207,188,.25);--gold:#d8cfbc;--gold2:#a0a58a;--violet:#a0a58a;--pink:#d8cfbc;--green:#bbc69e;--red:#d18b7d;--text:#fffbf4;--dim:#c2beaf;--muted:#a9a697}
 html,body{background:radial-gradient(ellipse at 15% 0%,rgba(86,84,73,.34),transparent 42%),radial-gradient(ellipse at 88% 95%,rgba(123,130,100,.14),transparent 36%),linear-gradient(145deg,#11120d,#24241e 54%,#171811);color:var(--text)}
 body::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(160,165,138,.12),transparent 55%),radial-gradient(ellipse 70% 50% at 80% 100%,rgba(216,207,188,.06),transparent 55%)}
 .topbar,.stat-box,.card,.login-card{background:linear-gradient(145deg,rgba(86,84,73,.42),rgba(30,31,25,.84));border-color:rgba(216,207,188,.18);box-shadow:0 18px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(16px)}.tb-ic,.lg-ic{background:linear-gradient(135deg,#a0a58a,#d8cfbc);color:#171811;box-shadow:0 8px 26px rgba(160,165,138,.22)}.tb-name,.lg-title{color:#fffbf4}.tb-name span{color:#d8cfbc}
 .lg-field input,.field input,.field select{background:rgba(17,18,13,.62);border-color:var(--line2);color:var(--text)}.lg-field input:focus,.field input:focus,.field select:focus{border-color:#a0a58a;box-shadow:0 0 0 3px rgba(160,165,138,.12)}
 .lg-btn,.btn-gold,.btn-violet{background:linear-gradient(110deg,#a0a58a,#d8cfbc);color:#171811;border:0;box-shadow:0 9px 26px rgba(160,165,138,.2)}.btn{background:rgba(86,84,73,.38);color:#f5f2eb;border-color:var(--line2)}.btn-danger{color:#e7aaa0}.stat-box .val{color:#e2dac8}.card-head{border-color:var(--line)}.card-ic{background:rgba(160,165,138,.16);color:#d8cfbc}
+/* Admin experience: clear sizing, quick navigation and refined glass surfaces */
 html{scroll-behavior:smooth;scroll-padding-top:92px}.shell{max-width:1220px;padding:26px 28px 64px}
 .topbar{position:sticky;top:12px;z-index:100;padding:13px 16px;border-radius:18px;margin-bottom:18px}
 .tb-ic{width:44px;height:44px;font-size:18px;border-radius:14px}.tb-name{font-size:15px;letter-spacing:1.4px}.tb-sub{font-size:9px;letter-spacing:1.3px}
@@ -107,6 +110,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}.shell{max-width:1220px;padd
 @keyframes adminRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.shell{padding:16px 14px 42px}.topbar{top:8px;padding:11px 12px}.admin-nav{top:70px}.admin-intro{align-items:flex-start;flex-direction:column;margin:18px 2px 14px}.admin-tools{width:100%}.admin-search{width:100%;flex:1}.stat-box{min-height:88px;padding:14px}.stat-box .lbl{font-size:9px}.grid{grid-template-columns:1fr;gap:13px}.section-card{margin-top:13px}.card-head{min-height:56px}.scroll{max-height:360px}}
 @media(max-width:420px){.shell{padding:12px 10px 34px}.tb-name{font-size:13px}.tb-sub{font-size:8px}.tb-ic{width:38px;height:38px}.topbar>.btn{padding:8px 10px;font-size:10px}.admin-nav a{padding:9px 10px;font-size:10px}.stat-strip{gap:8px}.stat-box{min-height:80px;padding:12px}.stat-box .val{font-size:20px}.login-card{padding:29px 22px 24px}.intro-title{font-size:23px}}
+/* Reference direction: near-black glass, fine grid, green and violet glow */
 :root{--bg:#080a0e;--card:#11151c;--line:rgba(220,230,245,.085);--line2:rgba(220,230,245,.13);--gold:#44e69b;--gold2:#8af0bf;--violet:#a879ff;--pink:#d275ff;--green:#4ce5a0;--red:#ff788d;--text:#eef2f7;--dim:#929baa;--muted:#667080}
 html,body{background:radial-gradient(ellipse at 13% 8%,rgba(28,116,83,.12),transparent 35%),radial-gradient(ellipse at 82% 75%,rgba(116,64,205,.16),transparent 37%),linear-gradient(145deg,#080a0e,#0c1017 56%,#080a0d);color:var(--text)}
 body:before{background-image:linear-gradient(rgba(156,176,204,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(156,176,204,.035) 1px,transparent 1px),radial-gradient(ellipse 80% 60% at 50% 0%,rgba(74,236,157,.075),transparent 55%),radial-gradient(ellipse 70% 50% at 80% 100%,rgba(154,98,255,.1),transparent 55%);background-size:34px 34px,34px 34px,auto,auto;mask-image:linear-gradient(to bottom,black,transparent 92%)}
@@ -122,6 +126,7 @@ body:before{background-image:linear-gradient(rgba(156,176,204,.035) 1px,transpar
 #login-screen{background:radial-gradient(ellipse at 50% 42%,rgba(29,82,62,.19),transparent 44%),rgba(5,7,10,.94)!important}.login-card{background:linear-gradient(145deg,rgba(25,30,39,.92),rgba(12,15,21,.96));border-color:rgba(220,230,245,.12)}.login-card:before{background:linear-gradient(90deg,transparent,#45e39b,#9e6eff,transparent)}.lg-sub,.login-note{color:#9ca6b4}.login-note i{color:#57e4a2}.password-toggle{color:#909baa}.password-toggle:hover{background:rgba(71,224,152,.1);color:#eff6f4}.lg-err{color:#ff8496}
 @media(min-width:761px){.shell{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:22px;align-items:start}.topbar,.admin-intro{grid-column:1/-1}.admin-nav{grid-column:1;grid-row:3 / span 5;align-self:start;top:100px;display:flex;flex-direction:column;overflow:visible;margin:0;padding:10px;border-radius:16px}.admin-nav a{padding:11px 12px;border-radius:10px}.stat-strip{grid-column:2;grid-row:3}.grid#tools{grid-column:2;grid-row:4}.section-card{grid-column:2}.stat-strip{margin-bottom:16px}.admin-intro{margin:18px 2px 14px}.card{min-width:0}}
 @media(max-width:760px){.admin-nav{display:flex;flex-direction:row;overflow-x:auto}.admin-nav a{white-space:nowrap}.shell{display:block}.section-card{width:100%}.stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Warm olive, muted gold and espresso palette from the new reference */
 :root{--bg:#120f0a;--card:#211a11;--line:rgba(229,214,166,.12);--line2:rgba(229,214,166,.19);--gold:#c9bd7b;--gold2:#e3d89b;--violet:#a887ff;--pink:#c786ff;--green:#54dda0;--red:#d68b72;--text:#f3eddc;--dim:#b9ad8c;--muted:#877b60}
 html,body{background:radial-gradient(ellipse at 13% 9%,rgba(164,143,77,.18),transparent 36%),radial-gradient(ellipse at 82% 76%,rgba(104,69,34,.18),transparent 38%),radial-gradient(ellipse at 90% 12%,rgba(95,61,173,.09),transparent 28%),linear-gradient(145deg,#100d08,#1c160e 57%,#100d08);color:var(--text)}
 body:before{background-image:linear-gradient(rgba(225,207,150,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(225,207,150,.03) 1px,transparent 1px),radial-gradient(ellipse 80% 60% at 50% 0%,rgba(204,184,112,.09),transparent 55%),radial-gradient(ellipse 70% 50% at 80% 100%,rgba(58,205,138,.055),transparent 55%);background-size:34px 34px,34px 34px,auto,auto}
@@ -158,13 +163,36 @@ html,body{background:radial-gradient(ellipse at 16% 0%,rgba(86,84,73,.3),transpa
 .admin-nav{background:rgba(29,29,23,.92);border-color:rgba(216,207,188,.18)}.admin-nav a{color:#c4c0b3}.admin-nav a:hover,.admin-nav a.active{background:linear-gradient(100deg,rgba(86,84,73,.7),rgba(216,207,188,.1));color:#fffbf4;box-shadow:inset 2px 0 #d8cfbc,0 0 20px rgba(216,207,188,.05)}.admin-nav i{color:#d8cfbc}.admin-nav a i{background:rgba(216,207,188,.1)}
 .row{background:rgba(17,18,13,.55);border-color:rgba(216,207,188,.14)}.row:hover{background:rgba(86,84,73,.24);border-color:rgba(216,207,188,.26)}.row-code,.user-cred,.row-meta b{color:#e5decc}.copy{background:rgba(86,84,73,.38);border-color:rgba(216,207,188,.2);color:#fffbf4}.copy:hover{color:#fffbf4;border-color:#d8cfbc}.row:after{background:linear-gradient(180deg,#fffbf4,#d8cfbc,#565449)}.toast{background:rgba(33,34,28,.97);border-color:rgba(216,207,188,.2);color:#fffbf4}.toast.success{color:#dce0c3;border-color:rgba(194,198,166,.3)}.toast.info{color:#ded9cb;border-color:rgba(216,207,188,.25)}.toast.error,.lg-err{color:#e2aaa0}
 #login-screen{background:radial-gradient(ellipse at 50% 42%,rgba(86,84,73,.28),transparent 46%),rgba(10,11,8,.96)!important}.login-card{background:linear-gradient(145deg,rgba(86,84,73,.34),rgba(25,26,20,.97));border-color:rgba(216,207,188,.2)}.login-card:before{background:linear-gradient(90deg,transparent,#565449,#d8cfbc,#fffbf4,transparent)}.login-note,.lg-sub{color:#c4c0b3}.login-note i{color:#d8cfbc}.password-toggle{color:#c4c0b3}.password-toggle:hover{color:#fffbf4;background:rgba(216,207,188,.1)}.tb-ic img,.lg-ic img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;padding:0;background:#080706;transform:none}
-button, input[type="button"], input[type="submit"] {background: linear-gradient(135deg, rgba(216,207,188,.13), rgba(86,84,73,.34)) !important;color: #fffbf4;border: 1px solid rgba(255,251,244,.22) !important;box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);-webkit-backdrop-filter: blur(14px);backdrop-filter: blur(14px);transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;}
-button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(216,207,188,.16)) !important;border-color: rgba(255,251,244,.43) !important;box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(216,207,188,.12);transform: translateY(-1px);}
+/* Unified smoky glass button finish */
+button, input[type="button"], input[type="submit"] {
+  background: linear-gradient(135deg, rgba(216,207,188,.13), rgba(86,84,73,.34)) !important;
+  color: #fffbf4;
+  border: 1px solid rgba(255,251,244,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
+  background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(216,207,188,.16)) !important;
+  border-color: rgba(255,251,244,.43) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(216,207,188,.12);
+  transform: translateY(-1px);
+}
 button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
 button:disabled { opacity: .55; cursor: not-allowed; }
-.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(216,207,188,.72)) !important;color: #171811 !important;border-color: rgba(255,251,244,.72) !important;box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(216,207,188,.17);}
-.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {background: linear-gradient(135deg, rgba(86,84,73,.46), rgba(17,18,13,.62)) !important;color: #fffbf4;}
+.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
+  background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(216,207,188,.72)) !important;
+  color: #171811 !important;
+  border-color: rgba(255,251,244,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(216,207,188,.17);
+}
+.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
+  background: linear-gradient(135deg, rgba(86,84,73,.46), rgba(17,18,13,.62)) !important;
+  color: #fffbf4;
+}
 .btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
+/* Brighter, lively admin control room */
 html,body{background:radial-gradient(ellipse at 12% 4%,rgba(154,150,131,.31),transparent 38%),radial-gradient(ellipse at 88% 24%,rgba(192,198,166,.13),transparent 32%),radial-gradient(ellipse at 72% 92%,rgba(216,207,188,.13),transparent 36%),linear-gradient(145deg,#171811,#282920 52%,#171811);background-size:150% 150%;animation:adminGlow 22s ease-in-out infinite alternate}
 body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,251,244,.035) 1px,transparent 1px),radial-gradient(ellipse 80% 60% at 50% 0%,rgba(216,207,188,.11),transparent 55%);background-size:36px 36px,36px 36px,auto}
 .topbar,.stat-box,.card,.login-card{background:linear-gradient(145deg,rgba(86,84,73,.47),rgba(34,35,28,.9));border-color:rgba(255,251,244,.24);box-shadow:0 18px 46px rgba(0,0,0,.24),inset 0 1px rgba(255,251,244,.1),0 0 24px rgba(216,207,188,.035)}
@@ -172,8 +200,10 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
 .card-ic{background:rgba(216,207,188,.2);color:#fffbf4}.info{background:rgba(216,207,188,.13);border-color:rgba(255,251,244,.24);color:#f0ede4}.row{background:rgba(17,18,13,.42);border-color:rgba(255,251,244,.19)}.row:hover{background:rgba(86,84,73,.38);border-color:rgba(255,251,244,.33)}
 .tb-ic,.lg-ic{border:1px solid rgba(255,251,244,.35);box-shadow:0 0 24px rgba(216,207,188,.18)}
 @keyframes adminGlow{from{background-position:0% 0%}to{background-position:100% 100%}}
+/* Smoky-black admin cards */
 .topbar,.stat-box,.card,.login-card{background:linear-gradient(145deg,#24241e 0%,#171811 52%,#11120d 100%)!important;border-color:rgba(216,207,188,.25);box-shadow:0 20px 48px rgba(0,0,0,.4),inset 0 1px rgba(255,251,244,.08)}
 .card-head{background:rgba(17,18,13,.5)}.card-body{background:transparent}.row{background:linear-gradient(110deg,rgba(36,36,30,.88),rgba(17,18,13,.94))}
+/* Mobile admin layout */
 @media(max-width:760px){
   .shell{width:100%;padding:12px 12px calc(34px + env(safe-area-inset-bottom))}
   .topbar{position:relative;top:auto;display:flex;flex-wrap:wrap;gap:10px;padding:11px 12px;margin-bottom:12px}
@@ -190,6 +220,7 @@ body:before{background-image:linear-gradient(rgba(255,251,244,.035) 1px,transpar
   .field input,.field textarea,.lg-field input{font-size:16px}
   .scroll{max-height:50svh;padding:10px}.row{gap:9px;padding:11px;border-radius:11px}.copy{min-height:38px}
 }
+/* Executive Frosted-Glass Smart Admin Theme */
 html,body{
   background:
     radial-gradient(ellipse 68% 44% at 14% 4%, rgba(226,192,109,.12), transparent 55%),
@@ -240,7 +271,7 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
 @media(max-width:920px){.stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:768px){
   html,body{background-attachment:scroll!important;animation:none!important;overscroll-behavior-y:contain}
-  body{touch-action:manipulation;-webkit-overflow-scrolling:touch}
+  body{touch-action:pan-y;-webkit-overflow-scrolling:touch}
   button,input[type="button"],input[type="submit"],.topbar,.stat-box,.card,.login-card,.admin-nav,.row,.toast,#adm-pop-bg,#adm-pop-card{
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
@@ -251,41 +282,6 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
   .eng-grid{grid-template-columns:1fr}
   *{transition-duration:.1s!important}
 }
-
-/* ===== SCROLL FIX — do not remove ===== */
-html{
-  height:auto!important;
-  max-height:none!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  overscroll-behavior:auto!important;
-  touch-action:auto!important;
-}
-body{
-  height:auto!important;
-  max-height:none!important;
-  min-height:100vh!important;
-  overflow:visible!important;
-  overscroll-behavior:auto!important;
-  touch-action:auto!important;
-  -webkit-overflow-scrolling:auto!important;
-}
-#admin-content,
-.shell{
-  height:auto!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-@media(max-width:768px){
-  html,body{
-    overflow-y:auto!important;
-    overscroll-behavior:auto!important;
-    touch-action:auto!important;
-    -webkit-overflow-scrolling:auto!important;
-  }
-  .scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
-}
-/* ===== END SCROLL FIX ===== */
 </style>
 </head>
 <body>
@@ -315,13 +311,14 @@ body{
             <div class="tb-ic"><img src="../assets/guild-emblem.png?v=2" alt=""></div>
             <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">OrViT GLORY • Master Control</div></div>
         </div>
-        <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
+        
     </div>
 
     <div class="admin-intro"><div><div class="intro-kicker">OrViT GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
     <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
+    <!-- Master Quick Controls -->
     <div class="adm-bulk-bar">
         <button class="adm-chip-btn gold" type="button" onclick="bulkAction('sync_guilds')"><i class="fa-solid fa-arrows-rotate"></i>Sync All Guilds</button>
         <button class="adm-chip-btn emerald" type="button" onclick="bulkAction('resume_all')"><i class="fa-solid fa-play"></i>Resume All Bots</button>
@@ -330,6 +327,7 @@ body{
         <button class="adm-chip-btn danger" type="button" onclick="bulkAction('clear_logs')"><i class="fa-solid fa-broom"></i>Clear Logs</button>
     </div>
 
+    <!-- Stats strip -->
     <div class="stat-strip" id="overview">
         <div class="stat-box"><div class="lbl">Total Users</div><div class="val" id="st-users">0</div></div>
         <div class="stat-box"><div class="lbl">Credits Remaining</div><div class="val" id="st-credits">0</div></div>
