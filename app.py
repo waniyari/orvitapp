@@ -443,7 +443,7 @@ def load_users() -> dict:
             "admin": {
                 "password": hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
                 "is_admin": True,
-                "credits": 999999,
+                "credits": 0,
                 "guilds": [],
                 "created": time.time(),
             }
@@ -459,7 +459,7 @@ def load_users() -> dict:
                 data["admin"] = {
                     "password": admin_pwd_hash,
                     "is_admin": True,
-                    "credits": 999999,
+                    "credits": 0,
                     "guilds": data.get("admin", {}).get("guilds", []),
                     "created": data.get("admin", {}).get("created", time.time()),
                 }
