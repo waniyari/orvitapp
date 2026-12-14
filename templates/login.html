@@ -3,135 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OrViT GLORY — Sign In</title>
+<title>OrViT gLoRy — Sign In</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
-html,body{min-height:100%;background:#0a0a0a;color:#eee}
+html,body{min-height:100%;background:#06070f;color:#eef2ff}
 body{
-    background:
-        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,184,77,.10), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 80% 100%, rgba(124,255,74,.06), transparent 55%),
-        #050505;
     min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    position:relative;overflow:hidden;
+    background:
+        radial-gradient(ellipse 70% 55% at 15% 10%, rgba(56,189,248,.22), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 15%, rgba(168,85,247,.20), transparent 55%),
+        radial-gradient(ellipse 65% 55% at 80% 90%, rgba(236,72,153,.16), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(34,211,238,.16), transparent 55%),
+        linear-gradient(145deg,#06070f,#0b0e1c 50%,#06070f);
+    background-size:200% 200%,200% 200%,200% 200%,200% 200%,100% 100%;
+    animation: auroraShift 22s ease-in-out infinite alternate;
 }
+
+/* Floating orbs */
+body::before, body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(70px);
+    pointer-events:none;z-index:-2;opacity:.55;
+}
+body::before{
+    width:420px;height:420px;top:-120px;left:-100px;
+    background:radial-gradient(circle,#38bdf8,#6366f1 60%,transparent 70%);
+    animation: floatOrb1 18s ease-in-out infinite alternate;
+}
+body::after{
+    width:480px;height:480px;bottom:-160px;right:-140px;
+    background:radial-gradient(circle,#ec4899,#a855f7 60%,transparent 70%);
+    animation: floatOrb2 22s ease-in-out infinite alternate;
+}
+
+/* Halo overlay */
+.card-halo{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 48%, rgba(148,163,255,.10), transparent 60%);
+    animation: haloPulse 9s ease-in-out infinite alternate;
+}
+
 .card{
-    width:100%;max-width:400px;padding:36px 30px;border-radius:18px;
-    background:linear-gradient(180deg,#141414,#0b0b0b);
-    border:1px solid #1f1f1f;
-    box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+    width:100%;max-width:400px;padding:36px 30px;border-radius:22px;
+    background:linear-gradient(160deg, rgba(30,35,66,.72), rgba(10,12,26,.92));
+    border:1px solid rgba(160,175,255,.18);
+    backdrop-filter: blur(26px);-webkit-backdrop-filter: blur(26px);
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.75),
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 0 60px rgba(99,102,241,.10);
+    animation: cardIn .8s cubic-bezier(.2,.8,.2,1) both, cardGlow 7s ease-in-out infinite alternate;
+    position:relative;
 }
-.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.card::before{
+    content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;
+    background:linear-gradient(130deg,rgba(56,189,248,.55),rgba(168,85,247,.35),rgba(236,72,153,.45),rgba(56,189,248,.55));
+    background-size:300% 300%;
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation: borderFlow 8s linear infinite;
+    pointer-events:none;opacity:.7;
+}
+
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px;position:relative;z-index:1}
 .logo-box{
-    width:52px;height:52px;border-radius:14px;
-    background:linear-gradient(135deg,#ffb84d,#ff8c00);
+    width:52px;height:52px;border-radius:14px;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
-    font-size:24px;color:#000;box-shadow:0 0 30px rgba(255,184,77,.4);
+    background:#06070f;
+    border:1px solid rgba(160,175,255,.35);
+    box-shadow:0 0 28px rgba(99,102,241,.45), inset 0 0 18px rgba(56,189,248,.15);
+    animation: logoPulse 4s ease-in-out infinite alternate;
 }
-.brand-name{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:#fff}
-.brand-sub{color:#666;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
-.tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#0a0a0a;border:1px solid #1a1a1a;margin-bottom:20px}
-.tab{flex:1;padding:11px;border:0;background:transparent;color:#666;font-size:12px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
-.tab.active{color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 4px 20px rgba(255,184,77,.3)}
-.field{position:relative;margin-bottom:12px}
-.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#444;font-size:14px}
-.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid #1f1f1f;background:#0f0f0f;color:#fff;font-size:14px;outline:none;transition:.2s}
-.field input:focus{border-color:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.1)}
-.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 10px 30px rgba(255,184,77,.25);transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,184,77,.4)}
-.err{min-height:16px;text-align:center;margin-top:10px;color:#ff4d4d;font-size:12px;font-weight:700}
-.foot{margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;text-align:center;color:#444;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.logo-box img{
+    display:block;width:100%;height:100%;object-fit:contain;object-position:center center;
+    padding:1px;background:#06070f;transform:none!important;
+}
+.brand-name{
+    font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;
+    background:linear-gradient(90deg,#7dd3fc,#c4b5fd,#f0abfc,#7dd3fc);
+    background-size:300% auto;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    animation: textShimmer 6s linear infinite;
+}
+.brand-sub{color:#8b93c9;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
+
+.tabs{
+    display:flex;gap:8px;padding:5px;border-radius:13px;
+    background:rgba(8,10,22,.75);
+    border:1px solid rgba(160,175,255,.18);
+    margin-bottom:20px;position:relative;z-index:1;
+    box-shadow:inset 0 1px 6px rgba(0,0,0,.5);
+}
+.tab{
+    flex:1;padding:11px;border:1px solid rgba(160,175,255,.14);
+    background:rgba(56,189,248,.05);
+    color:#8b93c9;font-size:12px;font-weight:800;letter-spacing:1.5px;
+    border-radius:9px;cursor:pointer;text-transform:uppercase;
+    transition:transform .25s ease, background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.tab:hover{
+    background:rgba(124,131,255,.14);
+    border-color:rgba(196,181,253,.45);
+    color:#e0e7ff;transform:translateY(-1px);
+}
+.tab.active{
+    color:#06070f;
+    background:linear-gradient(120deg,#7dd3fc,#c4b5fd 55%,#f0abfc);
+    background-size:200% auto;
+    border-color:rgba(224,231,255,.7);
+    box-shadow:0 6px 22px rgba(124,131,255,.35), inset 0 1px rgba(255,255,255,.7);
+    animation: tabShimmer 4s linear infinite;
+}
+
+.field{position:relative;margin-bottom:12px;z-index:1}
+.field i{
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    color:#6b74b8;font-size:14px;transition:color .3s ease;
+}
+.field input{
+    width:100%;padding:14px 16px 14px 42px;border-radius:11px;
+    border:1px solid rgba(160,175,255,.16);
+    background:rgba(8,10,22,.78);
+    color:#eef2ff;font-size:14px;outline:none;
+    transition:border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.field input::placeholder{color:#5b6398}
+.field input:focus{
+    border-color:#7dd3fc;
+    background:rgba(12,16,34,.9);
+    box-shadow:0 0 0 3px rgba(56,189,248,.15), 0 0 22px rgba(56,189,248,.18);
+}
+.field input:focus + i, .field:focus-within i{color:#7dd3fc}
+
+.btn{
+    width:100%;margin-top:6px;padding:15px;border:1px solid rgba(224,231,255,.55)!important;
+    border-radius:12px;cursor:pointer;
+    font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+    color:#06070f;
+    background:linear-gradient(120deg,#7dd3fc 0%,#c4b5fd 45%,#f0abfc 80%,#7dd3fc 100%)!important;
+    background-size:300% auto!important;
+    box-shadow:0 10px 30px rgba(124,131,255,.30), inset 0 1px rgba(255,255,255,.6);
+    transition:transform .25s ease, box-shadow .3s ease, background-position .6s ease;
+    animation: btnShimmer 5s linear infinite;
+    position:relative;overflow:hidden;z-index:1;
+}
+.btn::after{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);
+    animation: btnSweep 3.6s ease-in-out infinite;
+}
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 42px rgba(124,131,255,.45), inset 0 1px rgba(255,255,255,.75);
+    background-position:100% center!important;
+}
+.btn:active{transform:translateY(0) scale(.98)}
+
+.err{min-height:16px;text-align:center;margin-top:10px;color:#fb7185;font-size:12px;font-weight:700;z-index:1;position:relative}
+.foot{
+    margin-top:22px;padding-top:16px;border-top:1px solid rgba(160,175,255,.14);
+    text-align:center;color:#6b74b8;font-size:10px;letter-spacing:2px;
+    text-transform:uppercase;font-weight:600;z-index:1;position:relative;
+    transition:color .3s ease;
+}
+.foot:hover{color:#a5b4fc}
 #confirm-field{display:none}
-/* Smoky black and warm bone sign-in */
-:root{--smoke:#11120d;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4}
-html,body{background:radial-gradient(ellipse at 12% 8%,rgba(86,84,73,.5),transparent 43%),radial-gradient(ellipse at 92% 92%,rgba(123,130,100,.18),transparent 38%),linear-gradient(145deg,#11120d,#24241e 55%,#171811);color:var(--floral)}
-.card{max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(145deg,rgba(86,84,73,.58),rgba(24,25,19,.9));border:1px solid rgba(216,207,188,.22);box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:loginIn .6s cubic-bezier(.2,.8,.2,1) both}
-.logo-box{background:linear-gradient(135deg,#a0a58a,#d8cfbc);color:#171811;box-shadow:0 10px 30px rgba(160,165,138,.24)}.brand-name{color:#fffbf4}.brand-sub{color:#c2beaf}
-.tabs{background:rgba(17,18,13,.52);border-color:rgba(216,207,188,.17)}.tab{color:#b8b5a9}.tab.active{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 5px 18px rgba(160,165,138,.2)}
-.field i{color:#aaa797}.field input{background:rgba(17,18,13,.62);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input::placeholder{color:#8e8d82}.field input:focus{border-color:#a0a58a;box-shadow:0 0 0 3px rgba(160,165,138,.13)}
-.btn{color:#171811;background:linear-gradient(110deg,#a0a58a,#d8cfbc);box-shadow:0 10px 28px rgba(160,165,138,.19)}.btn:hover{box-shadow:0 14px 36px rgba(160,165,138,.28)}.foot{border-color:rgba(216,207,188,.16);color:#a9a697}
-@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-@media(max-width:480px){.card{padding:30px 23px;border-radius:21px}}
-/* Shared espresso / olive / emerald / violet palette */
-:root{--olive:#9b8045;--gold:#c9bd7b;--gold-light:#e3d89b;--emerald:#54dda0;--violet:#a887ff;--espresso:#120f0a}
-html,body{background:radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08);color:#f3eddc}
-.card{background:linear-gradient(145deg,rgba(48,37,23,.84),rgba(20,16,11,.95));border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07);backdrop-filter:blur(24px)}.logo-box{background:linear-gradient(140deg,#49351b,#9b8045 62%,#c9bd7b);color:#fff4d0;box-shadow:0 10px 30px rgba(189,158,82,.2)}.brand-name{color:#f3eddc}.brand-sub{color:#b9ad8c}
-.tabs{background:rgba(12,9,6,.58);border-color:rgba(229,214,166,.15)}.tab{color:#a99d7d}.tab.active{color:#21180d;background:linear-gradient(110deg,#b09a59,#d3c580);box-shadow:0 5px 18px rgba(187,154,76,.2)}.field i{color:#b9ad8c}.field input{background:rgba(12,9,6,.72);border-color:rgba(229,214,166,.16);color:#f3eddc}.field input:focus{border-color:#c9bd7b;box-shadow:0 0 0 3px rgba(201,189,123,.12)}.btn{background:linear-gradient(110deg,#80653b,#b09a59 56%,#d3c580);color:#21180d;box-shadow:0 10px 28px rgba(187,154,76,.18)}.btn:hover{box-shadow:0 14px 36px rgba(187,154,76,.28)}.foot{border-color:rgba(229,214,166,.14);color:#a99d7d}.err{color:#e4a293}
-.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
-:root{--legacy-cyan:#4bd8d0;--legacy-blue:#71aaff;--accent-violet:#a887ff}
-html,body{background:radial-gradient(ellipse at 84% 13%,rgba(61,134,219,.12),transparent 32%),radial-gradient(ellipse at 9% 86%,rgba(52,192,181,.08),transparent 30%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),radial-gradient(ellipse at 13% 5%,rgba(164,143,77,.2),transparent 42%),linear-gradient(145deg,#100d08,#1c160e 55%,#100d08)}
-.card{border-color:rgba(229,214,166,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07),0 0 36px rgba(75,216,208,.035)}.logo-box{overflow:hidden;background:#080706}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#080706}
-.tab.active{background:linear-gradient(105deg,#80653b,#b09a59 38%,#c9bd7b 64%,#4dbaa9 100%)}.btn{background:linear-gradient(105deg,#80653b 0%,#b09a59 32%,#c9bd7b 58%,#4dbaa9 82%,#71aaff 100%);box-shadow:0 10px 28px rgba(187,154,76,.18),0 0 24px rgba(75,216,208,.07)}.field input:focus{border-color:#4bd8d0;box-shadow:0 0 0 3px rgba(75,216,208,.12)}.logo-box{box-shadow:0 10px 30px rgba(189,158,82,.2),0 0 22px rgba(168,135,255,.09)}.foot{border-color:rgba(75,216,208,.14)}
-:root{--bg:#11120d;--panel:#24241e;--olive:#565449;--bone:#d8cfbc;--floral:#fffbf4;--line:rgba(216,207,188,.2)}
-html,body{background:radial-gradient(ellipse at 14% 6%,rgba(86,84,73,.34),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(216,207,188,.08),transparent 34%),linear-gradient(145deg,#11120d,#1b1c16 56%,#11120d);color:#fffbf4}
-.card{background:linear-gradient(145deg,rgba(86,84,73,.38),rgba(25,26,20,.96));border-color:rgba(216,207,188,.2);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,251,244,.06)}.logo-box{background:#11120d;box-shadow:0 10px 30px rgba(216,207,188,.13)}.logo-box img{object-fit:cover;object-position:center 48%;padding:0;transform:scale(1.06)}.brand-name{color:#fffbf4}.brand-sub,.foot{color:#c4c0b3}.tabs{background:rgba(17,18,13,.65);border-color:rgba(216,207,188,.18)}.tab{color:#aaa99f}.tab.active{color:#11120d;background:linear-gradient(135deg,#d8cfbc,#fffbf4);box-shadow:0 5px 18px rgba(216,207,188,.17)}.field i{color:#c4c0b3}.field input{background:rgba(17,18,13,.82);border-color:rgba(216,207,188,.2);color:#fffbf4}.field input:focus{border-color:#d8cfbc;box-shadow:0 0 0 3px rgba(216,207,188,.12)}.btn{background:linear-gradient(135deg,#d8cfbc,#fffbf4);color:#11120d;box-shadow:0 10px 28px rgba(216,207,188,.18)}.btn:hover{box-shadow:0 14px 36px rgba(216,207,188,.25)}.foot{border-color:rgba(216,207,188,.16)}
-/* Unified smoky glass button finish */
-button, input[type="button"], input[type="submit"] {
-  background: linear-gradient(135deg, rgba(216,207,188,.13), rgba(86,84,73,.34)) !important;
-  color: #fffbf4;
-  border: 1px solid rgba(255,251,244,.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+
+/* ===== Animations ===== */
+@keyframes auroraShift{
+    0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,0 0}
+    50%{background-position:60% 30%,40% 60%,30% 40%,70% 70%,0 0}
+    100%{background-position:100% 100%,0% 100%,0% 0%,100% 0%,0 0}
 }
-button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
-  background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(216,207,188,.16)) !important;
-  border-color: rgba(255,251,244,.43) !important;
-  box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(216,207,188,.12);
-  transform: translateY(-1px);
+@keyframes floatOrb1{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(80px,60px) scale(1.15)}
 }
-button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
-button:disabled { opacity: .55; cursor: not-allowed; }
-.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
-  background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(216,207,188,.72)) !important;
-  color: #171811 !important;
-  border-color: rgba(255,251,244,.72) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(216,207,188,.17);
+@keyframes floatOrb2{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(-90px,-70px) scale(1.1)}
 }
-.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
-  background: linear-gradient(135deg, rgba(86,84,73,.46), rgba(17,18,13,.62)) !important;
-  color: #fffbf4;
+@keyframes haloPulse{
+    0%{opacity:.4;transform:scale(.98)}
+    100%{opacity:.9;transform:scale(1.04)}
 }
-.btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
-/* Clear, high-contrast login controls */
-.tabs{gap:8px;padding:5px;background:rgba(12,12,10,.9);border:1px solid rgba(216,207,188,.3);box-shadow:inset 0 1px 5px rgba(0,0,0,.5)}
-.tabs .tab{min-height:42px;border-radius:9px!important;background:rgba(86,84,73,.24)!important;border:1px solid rgba(216,207,188,.32)!important;color:#e7e1d5!important;box-shadow:none!important;letter-spacing:1.2px;font-size:11px}
-.tabs .tab:hover{background:rgba(216,207,188,.14)!important;border-color:rgba(255,251,244,.55)!important;color:#fffbf4!important;transform:translateY(-1px)}
-.tabs .tab.active{background:linear-gradient(135deg,#fffbf4,#d8cfbc)!important;border-color:#fffbf4!important;color:#171811!important;box-shadow:0 4px 16px rgba(216,207,188,.24),inset 0 1px rgba(255,255,255,.8)!important}
-form .btn#submit-btn{min-height:50px;margin-top:12px;border:1px solid rgba(255,251,244,.86)!important;border-radius:12px;background:linear-gradient(135deg,#fffbf4 0%,#d8cfbc 58%,#c3b99f 100%)!important;color:#171811!important;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 10px 26px rgba(216,207,188,.2),inset 0 1px rgba(255,255,255,.9)!important}
-form .btn#submit-btn:hover{background:linear-gradient(135deg,#fff 0%,#e6dfd0 58%,#d8cfbc 100%)!important;box-shadow:0 13px 32px rgba(216,207,188,.3),inset 0 1px rgba(255,255,255,.95)!important;transform:translateY(-2px)}
-form .btn#submit-btn i{margin-right:7px}
-/* Brighter, lively smoky-olive login theme */
-body{background:radial-gradient(ellipse at 18% 10%,rgba(154,150,131,.34),transparent 42%),radial-gradient(ellipse at 84% 82%,rgba(216,207,188,.16),transparent 35%),radial-gradient(ellipse at 68% 8%,rgba(192,198,166,.12),transparent 28%),linear-gradient(145deg,#171811,#292a22 52%,#171811);background-size:150% 150%;animation:loginGlow 18s ease-in-out infinite alternate}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(216,207,188,.08),transparent 55%);animation:loginHalo 8s ease-in-out infinite alternate}
-.card{background:linear-gradient(145deg,rgba(86,84,73,.67),rgba(32,33,26,.94));border-color:rgba(255,251,244,.3);box-shadow:0 32px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,251,244,.13),0 0 42px rgba(216,207,188,.07)}
-.logo-box{border:1px solid rgba(255,251,244,.42);box-shadow:0 0 25px rgba(216,207,188,.2)}
-.field input{background:rgba(17,18,13,.74);border-color:rgba(216,207,188,.32)}.field input:focus{border-color:#fffbf4;box-shadow:0 0 0 3px rgba(216,207,188,.2),0 0 18px rgba(216,207,188,.1)}
-.foot{color:#d8cfbc;border-color:rgba(255,251,244,.2)}
-@keyframes loginGlow{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes loginHalo{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
-/* Smoky-black card surfaces */
-.card{background:linear-gradient(145deg,#24241e 0%,#171811 54%,#11120d 100%)!important;border-color:rgba(216,207,188,.3);box-shadow:0 32px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,251,244,.11),0 0 34px rgba(216,207,188,.045)}
-/* Mobile login layout */
-@media(max-width:600px){
-  body{min-height:100svh;padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
-  .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:22px}
-  .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
-  .brand-name{font-size:clamp(17px,5vw,20px);letter-spacing:1.2px}.brand-sub{font-size:9px;letter-spacing:1.4px}
-  .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
-  .field{margin-bottom:11px}.field input{min-height:48px;font-size:16px}
-  form .btn#submit-btn{min-height:52px;margin-top:10px}
-  .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+@keyframes cardIn{
+    from{opacity:0;transform:translateY(18px) scale(.97)}
+    to{opacity:1;transform:none}
+}
+@keyframes cardGlow{
+    0%{box-shadow:0 30px 80px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08), 0 0 50px rgba(99,102,241,.08)}
+    100%{box-shadow:0 30px 80px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08), 0 0 75px rgba(168,85,247,.16)}
+}
+@keyframes borderFlow{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+}
+@keyframes logoPulse{
+    0%{box-shadow:0 0 22px rgba(56,189,248,.35), inset 0 0 14px rgba(56,189,248,.10)}
+    100%{box-shadow:0 0 38px rgba(168,85,247,.55), inset 0 0 20px rgba(168,85,247,.18)}
+}
+@keyframes textShimmer{
+    to{background-position:300% center}
+}
+@keyframes tabShimmer{
+    0%{background-position:0% center}
+    100%{background-position:200% center}
+}
+@keyframes btnShimmer{
+    0%{background-position:0% center}
+    100%{background-position:300% center}
+}
+@keyframes btnSweep{
+    0%{left:-120%}
+    60%,100%{left:130%}
+}
+
+@media(max-width:480px){
+    body{padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));min-height:100svh}
+    .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:20px}
+    .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px}
+    .brand-name{font-size:clamp(16px,4.5vw,19px);letter-spacing:1.2px}
+    .brand-sub{font-size:9px;letter-spacing:1.4px}
+    .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
+    .field input{min-height:48px;font-size:16px}
+    .btn{min-height:52px;margin-top:10px}
+    .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
+<div class="card-halo"></div>
 <div class="card">
     <div class="logo-row">
-        <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
+        <div class="logo-box"><img src="/assets/OrViT.png" alt="OrViT gLoRy"></div>
         <div>
-            <div class="brand-name">OrViT GLORY</div>
+            <div class="brand-name">OrViT gLoRy</div>
             <div class="brand-sub">Bot Control Panel</div>
         </div>
     </div>
@@ -157,7 +270,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
         </button>
     </form>
 
-    <div class="foot">OrViT BR RANK GLORY SYSTEM</div>
+    <div class="foot">OrViT gLoRy SYSTEM</div>
 </div>
 
 <script>
