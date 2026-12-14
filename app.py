@@ -13,6 +13,7 @@ import json
 import os
 import random
 import re
+import shutil
 import secrets
 import socket
 import ssl
@@ -76,15 +77,61 @@ CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEB_HOST = "0.0.0.0"
 WEB_PORT = int(os.environ.get("PORT", 20000))
 
-ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
-TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, "token_cache.json")
-DEVICES_FILE = os.path.join(CURRENT_DIR, "devices.json")
-GLORY_FILE = os.path.join(CURRENT_DIR, "glory.json")
-CLAN_HISTORY_FILE = os.path.join(CURRENT_DIR, "clan_history.json")
-USERS_FILE = os.path.join(CURRENT_DIR, "users.json")
-COUPONS_FILE = os.path.join(CURRENT_DIR, "coupons.json")
-NOTICES_FILE = os.path.join(CURRENT_DIR, "notices.json")
-TEAMS_DIR = os.path.join(CURRENT_DIR, "teams")
+# Persistent user/runtime data belongs on Railway's attached Volume.
+# Railway mount path configured in the service is /data.
+_configured_data_dir = os.environ.get("RAILWAY_VOLUME_MOUNT_PATH", "/data")
+if os.path.isdir(_configured_data_dir) and os.access(_configured_data_dir, os.W_OK):
+    DATA_DIR = os.path.abspath(_configured_data_dir)
+else:
+    # Local development fallback only; Railway should have /data mounted.
+    DATA_DIR = os.path.join(CURRENT_DIR, "data")
+os.makedirs(DATA_DIR, exist_ok=True)
+
+# Copy any legacy JSON files from the old application directory into the
+# persistent volume once. Existing files on the Volume are never overwritten.
+_PERSISTENT_JSON_FILES = (
+    "accounts.json", "token_cache.json", "devices.json", "glory.json",
+    "clan_history.json", "users.json", "coupons.json", "notices.json",
+)
+
+def _migrate_legacy_data():
+    for filename in _PERSISTENT_JSON_FILES:
+        old_path = os.path.join(CURRENT_DIR, filename)
+        new_path = os.path.join(DATA_DIR, filename)
+        if os.path.isfile(old_path) and not os.path.exists(new_path):
+            try:
+                shutil.copy2(old_path, new_path)
+                print(f"[STORAGE] Migrated {filename} to {DATA_DIR}", flush=True)
+            except Exception as exc:
+                print(f"[STORAGE] Could not migrate {filename}: {exc}", flush=True)
+
+    old_teams = os.path.join(CURRENT_DIR, "teams")
+    new_teams = os.path.join(DATA_DIR, "teams")
+    if os.path.isdir(old_teams):
+        os.makedirs(new_teams, exist_ok=True)
+        for filename in os.listdir(old_teams):
+            if not filename.endswith(".json"):
+                continue
+            old_path = os.path.join(old_teams, filename)
+            new_path = os.path.join(new_teams, filename)
+            if os.path.isfile(old_path) and not os.path.exists(new_path):
+                try:
+                    shutil.copy2(old_path, new_path)
+                    print(f"[STORAGE] Migrated teams/{filename} to Volume", flush=True)
+                except Exception as exc:
+                    print(f"[STORAGE] Could not migrate teams/{filename}: {exc}", flush=True)
+
+_migrate_legacy_data()
+
+ACCOUNTS_FILE = os.path.join(DATA_DIR, "accounts.json")
+TOKEN_CACHE_FILE = os.path.join(DATA_DIR, "token_cache.json")
+DEVICES_FILE = os.path.join(DATA_DIR, "devices.json")
+GLORY_FILE = os.path.join(DATA_DIR, "glory.json")
+CLAN_HISTORY_FILE = os.path.join(DATA_DIR, "clan_history.json")
+USERS_FILE = os.path.join(DATA_DIR, "users.json")
+COUPONS_FILE = os.path.join(DATA_DIR, "coupons.json")
+NOTICES_FILE = os.path.join(DATA_DIR, "notices.json")
+TEAMS_DIR = os.path.join(DATA_DIR, "teams")
 TEMPLATES_DIR = os.path.join(CURRENT_DIR, "templates")
 ASSETS_DIR = os.path.join(CURRENT_DIR, "assets")
 
@@ -92,8 +139,10 @@ os.makedirs(TEAMS_DIR, exist_ok=True)
 os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
+print(f"[STORAGE] Persistent data directory: {DATA_DIR}", flush=True)
+
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "RIAN@@@@")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "RIAN")
 
 # Battle Royale Configuration (Strictly BR Mode)
 BR_MODE_ID = 1
@@ -443,7 +492,7 @@ def load_users() -> dict:
             "admin": {
                 "password": hashlib.sha256(ADMIN_PASSWORD.encode()).hexdigest(),
                 "is_admin": True,
-                "credits": 0,
+                "credits": 999999,
                 "guilds": [],
                 "created": time.time(),
             }
@@ -459,7 +508,7 @@ def load_users() -> dict:
                 data["admin"] = {
                     "password": admin_pwd_hash,
                     "is_admin": True,
-                    "credits": 0,
+                    "credits": 999999,
                     "guilds": data.get("admin", {}).get("guilds", []),
                     "created": data.get("admin", {}).get("created", time.time()),
                 }
